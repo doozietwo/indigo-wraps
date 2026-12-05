@@ -33,7 +33,7 @@
     };
     var titles = {
       home: 'Indigo Wraps — Vinyl Wrap Studio',
-      quote: 'Get My Exact Quote — Indigo Wraps',
+      quote: 'Get Your Exact Quote — Indigo Wraps',
       interior: 'Interior Trim Wraps in Waltham, MA — Indigo Wraps',
       ppf: 'Paint Protection Film — First Batch — Indigo Wraps',
       commercial: 'Commercial & Storefront Vinyl — Indigo Wraps',
@@ -69,8 +69,15 @@
       updateGallery();
     }
 
+    var anchors = { '#how': 'how', '#faq': 'faq', '#our-work': 'hgallery', '#contact': 'contact' };
     function fromHash() {
       var h = window.location.hash || '#home';
+      if (anchors[h]) {
+        show('home');
+        var el = document.getElementById(anchors[h]);
+        if (el) { el.scrollIntoView(); }
+        return;
+      }
       var key = routes[h] || 'home';
       show(key, h === '#services');
     }
@@ -220,6 +227,22 @@
       updateGallery();
     }
 
+    /* ---------- Header menu toggle (small widths) ---------- */
+    var navToggle = document.getElementById('nav-toggle');
+    var topNav = document.getElementById('top-nav');
+    if (navToggle && topNav) {
+      navToggle.addEventListener('click', function () {
+        var open = topNav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      var navLinks = topNav.querySelectorAll('a');
+      for (var m = 0; m < navLinks.length; m++) {
+        navLinks[m].addEventListener('click', function () {
+          topNav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    }
     fromHash();
     updateGallery();
 
@@ -243,7 +266,7 @@
       var href = 'mailto:wrapsbyindigo@proton.me'
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(lines.join('\n'));
-      done.innerHTML = '<strong>Almost done!</strong> Your email app is opening with your quote request addressed to wrapsbyindigo@proton.me — just press send there. Nothing came up? Email us at wrapsbyindigo@proton.me or call (617) 855-8876.';
+      done.innerHTML = '<strong>Almost done!</strong> Your email app is opening with your quote request addressed to wrapsbyindigo@proton.me — attach a few photos of your vehicle to that email before you send, and your quote comes back the same day. Nothing came up? Email us at wrapsbyindigo@proton.me or call (617) 855-8876.';
       done.classList.add('show');
       window.location.href = href;
       done.scrollIntoView({ block: 'center' });
