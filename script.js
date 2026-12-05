@@ -1,4 +1,3 @@
-
   (function () {
     /* ---------- Hero headline: pink underline draws under "Actually" ----------
        Fires once, the first time the headline scrolls into view — like someone
