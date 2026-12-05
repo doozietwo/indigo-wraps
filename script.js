@@ -32,11 +32,11 @@
     };
     var titles = {
       home: 'Indigo Wraps — Vinyl Wrap Studio',
-      quote: 'Request Your Custom Wrap Quote — Indigo Wraps',
-      interior: 'Interior Trim Wrap — Indigo Wraps',
-      ppf: 'Paint Protection Film — Indigo Wraps',
+      quote: 'Get My Exact Quote — Indigo Wraps',
+      interior: 'Interior Trim Wraps in Waltham, MA — Indigo Wraps',
+      ppf: 'Paint Protection Film — First Batch — Indigo Wraps',
       commercial: 'Commercial & Storefront Vinyl — Indigo Wraps',
-      exterior: 'Full Exterior Wrap — Indigo Wraps',
+      exterior: 'Full Exterior Wrap — First Batch — Indigo Wraps',
       screen: 'Screen Protectors & Other Projects — Indigo Wraps'
     };
     var routes = {
