@@ -494,6 +494,64 @@
   .contact-line .val{ font-weight:700; color:var(--ink); text-align:right; }
   .footer-small{ margin-top:34px; font-size:.95rem; color:var(--muted); }
 
+  /* ---------- Same-day, founding pricing & timing ---------- */
+  .svc-time{
+    display:inline-block; margin-top:12px;
+    font-size:.82rem; font-weight:800; letter-spacing:.04em;
+    color:#FFD7EC; background:rgba(255,46,147,.13);
+    border:1px solid rgba(255,46,147,.45);
+    padding:5px 11px; border-radius:999px;
+  }
+  .svc-time.no{ color:var(--muted); background:rgba(255,255,255,.05); border-color:var(--line); }
+  .asterisk-note{
+    max-width:760px; margin:18px auto 0; font-size:.92rem; line-height:1.6; color:var(--muted);
+  }
+  .asterisk-note strong{ color:var(--ink); }
+  .hero .asterisk-note{ text-align:center; }
+  .founding-banner{
+    margin-top:26px; padding:26px 28px;
+    background:linear-gradient(150deg, rgba(255,46,147,.16), rgba(138,43,226,.14));
+    border:1px solid rgba(255,46,147,.5); border-radius:var(--r-card);
+    box-shadow:var(--shadow-card);
+  }
+  .founding-banner h3{ font-size:1.3rem; margin-bottom:8px; }
+  .founding-banner p{ margin:0; color:var(--body); max-width:760px; }
+  .founding-banner p strong{ color:var(--ink); }
+  .trio{ display:grid; gap:18px; grid-template-columns:1fr; margin:30px 0 6px; }
+  @media (min-width:720px){ .trio{ grid-template-columns:repeat(3,1fr); } }
+  .trio-card{
+    background:var(--bg-raise); border:1px solid var(--line);
+    border-radius:var(--r-card); padding:26px; box-shadow:var(--shadow-card);
+  }
+  .trio-card .trio-k{ display:block; font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--pink); margin-bottom:10px; }
+  .trio-card strong{ display:block; color:var(--ink); font-size:1.18rem; margin-bottom:6px; line-height:1.3; }
+  .trio-card span{ color:var(--body); font-size:1rem; }
+  .timing-list{ display:grid; gap:14px; grid-template-columns:1fr; }
+  @media (min-width:720px){ .timing-list{ grid-template-columns:1fr 1fr; } }
+  .timing-item{
+    background:var(--bg-raise); border:1px solid var(--line);
+    border-radius:18px; padding:22px 24px; box-shadow:var(--shadow-card);
+  }
+  .timing-item h3{ font-size:1.08rem; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .timing-item p{ margin:0 0 8px; font-size:.99rem; color:var(--body); }
+  .timing-item .src{ font-size:.84rem; color:var(--muted); margin:0; }
+  .timing-item .src a{ color:var(--muted); text-underline-offset:2px; }
+  .pill-yes,.pill-no{
+    font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px; white-space:nowrap;
+  }
+  .pill-yes{ color:#0B0A10; background:#FF7EBB; }
+  .pill-no{ color:var(--body); border:1px solid rgba(255,255,255,.3); }
+  .time-box{
+    margin:30px 0 6px; padding:24px 26px;
+    background:rgba(255,46,147,.08); border:1px solid rgba(255,46,147,.4);
+    border-radius:var(--r-card);
+  }
+  .time-box h3{ font-size:1.15rem; margin-bottom:8px; }
+  .time-box p{ margin:0 0 8px; max-width:680px; }
+  .time-box p:last-child{ margin-bottom:0; }
+  .time-box .src{ font-size:.86rem; color:var(--muted); }
+
   /* ---------- Sub pages (quote + services) ---------- */
   .page{ display:none; }
   .page.active{ display:block; animation:pageIn .45s ease both; }

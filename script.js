@@ -28,7 +28,8 @@
       ppf: document.getElementById('page-ppf'),
       commercial: document.getElementById('page-commercial'),
       exterior: document.getElementById('page-exterior'),
-      screen: document.getElementById('page-screen')
+      screen: document.getElementById('page-screen'),
+      chrome: document.getElementById('page-chrome')
     };
     var titles = {
       home: 'Indigo Wraps — Vinyl Wrap Studio',
@@ -37,7 +38,8 @@
       ppf: 'Paint Protection Film — First Batch — Indigo Wraps',
       commercial: 'Commercial & Storefront Vinyl — Indigo Wraps',
       exterior: 'Full Exterior Wrap — First Batch — Indigo Wraps',
-      screen: 'Screen Protectors & Other Projects — Indigo Wraps'
+      screen: 'Screen Protectors & Other Projects — Indigo Wraps',
+      chrome: 'Chrome Delete in Waltham, MA — Indigo Wraps'
     };
     var routes = {
       '#home': 'home',
@@ -47,6 +49,7 @@
       '#commercial': 'commercial',
       '#full-exterior': 'exterior',
       '#screen-protectors': 'screen',
+      '#chrome-delete': 'chrome',
       '#services': 'home'
     };
     var current = 'home';
