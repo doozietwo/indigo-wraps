@@ -276,7 +276,24 @@
      photos are right there (all three fit side by side on desktop; on
      phones the first fills the view and the rest wait under the same tape,
      one swipe away, exactly where the visitor left them). */
-  .hgallery-wrap{ position:relative; margin-top:76px; padding:10px 0 6px; overflow:clip; }
+  /* Sits directly under the hero now — the first thing a scroller meets —
+     so it hugs the hero instead of opening with a big gap. */
+  .hgallery-wrap{ position:relative; margin-top:26px; padding:10px 0 6px; overflow:clip; }
+  /* Scroll cue at the foot of the hero: a quiet invitation to keep going,
+     pointing straight at the portfolio below. */
+  .scroll-cue{
+    display:inline-flex; flex-direction:column; align-items:center; gap:2px;
+    margin-top:26px; padding:10px 18px; min-height:52px;
+    color:var(--muted); text-decoration:none;
+    font-size:.9rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .scroll-cue .cue-arrow{
+    font-size:1.15rem; line-height:1; color:var(--pink);
+    animation:cueBob 1.9s ease-in-out infinite;
+  }
+  @keyframes cueBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
+  .scroll-cue:hover{ color:var(--ink); }
+  @media (prefers-reduced-motion: reduce){ .scroll-cue .cue-arrow{ animation:none; } }
   .hgallery-head{ max-width:1120px; width:100%; margin:0 auto; padding:0 24px 6px; position:relative; z-index:2; }
   .hgallery-head h2{ margin:0 0 8px; }
   .hgallery-head p{ margin:0; color:var(--muted); font-size:1.06rem; max-width:640px; }

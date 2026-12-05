@@ -174,14 +174,21 @@
         galleryFired = true;
         gWrap.classList.add('tape-in', 'photos-on');
       } else {
-        gWrap.classList.add('gallery-armed');
+        /* Panels are NOT pre-hidden on load: until the section first
+           scrolls into view they sit in their natural, fully visible
+           state, so the photos and the quote button are never stuck
+           invisible if this observer never runs. The moment the section
+           enters, the armed (tipped-back) state and the tape slap land
+           in the same beat — the panels themselves are still below the
+           fold, under the section heading, at that point — and the
+           photos swing in once the tape has landed. */
         var gObs = new IntersectionObserver(function (entries) {
           for (var i = 0; i < entries.length; i++) {
             if (entries[i].isIntersecting && !galleryFired) {
               galleryFired = true;
               gObs.disconnect();
-              /* 1) Tape first — fast slap, left to right. */
-              gWrap.classList.add('tape-in');
+              /* 1) Arm + tape slap in one beat. */
+              gWrap.classList.add('gallery-armed', 'tape-in');
               /* 2) Only after the tape lands do the photos rotate in. */
               window.setTimeout(function () {
                 gWrap.classList.add('photos-on');
@@ -189,7 +196,7 @@
               break;
             }
           }
-        }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
         gObs.observe(gWrap);
       }
 
