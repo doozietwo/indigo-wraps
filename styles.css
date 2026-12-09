@@ -326,8 +326,8 @@
   .tape-strip{
     position:absolute; z-index:6; pointer-events:none;
     top:16px; left:10px; right:10px; height:64px;
-    transform:rotate(-1.8deg);
-    transform-origin:0% 50%;
+    transform:rotate(-0.7deg);
+    transform-origin:50% 50%;
     filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));
     background:
       repeating-linear-gradient(0deg, rgba(120,96,40,.05) 0 2px, rgba(255,255,255,0) 2px 5px),
@@ -365,7 +365,7 @@
     38%{ opacity:1; transform:rotate(-.8deg) scaleX(1.07) translateY(3px); }
     62%{ opacity:1; transform:rotate(-2.7deg) scaleX(.985) translateY(0); }
     80%{ opacity:1; transform:rotate(-1.4deg) scaleX(1.012) translateY(1px); }
-    100%{ opacity:1; transform:rotate(-1.8deg) scaleX(1) translateY(0); }
+    100%{ opacity:1; transform:rotate(-0.7deg) scaleX(1) translateY(0); }
   }
   .hpanel{
     --tilt:0deg; --i:0;
@@ -450,7 +450,7 @@
   @media (min-width:1168px){ .hgallery-progress{ margin-left:auto; margin-right:auto; width:calc(100% - 48px); } .hgallery-controls{ padding:0; width:calc(100% - 48px); } }
   @media (prefers-reduced-motion: reduce){
     /* No slap, no swing: tape and photos are simply there, row still swipeable. */
-    .hgallery-wrap .tape-strip{ opacity:1 !important; transform:rotate(-1.8deg) !important; animation:none !important; }
+    .hgallery-wrap .tape-strip{ opacity:1 !important; transform:rotate(-0.7deg) !important; animation:none !important; }
     .hgallery-wrap .hpanel{ opacity:1 !important; transform:rotate(var(--tilt)) !important; }
     .hgallery-wrap .hpanel-cta{ transform:none !important; }
   }
