@@ -157,7 +157,6 @@
     var gPrev = document.getElementById('hgallery-prev');
     var gNext = document.getElementById('hgallery-next');
     var galleryFired = false;
-    var galleryTouched = false;
 
     function updateGallery() {
       /* Progress bar + arrow states mirror the ROW's own sideways scroll. */
@@ -192,19 +191,6 @@
               /* 2) Only after the tape lands do the photos rotate in. */
               window.setTimeout(function () {
                 gWrap.classList.add('photos-on');
-                /* 3) Scroll cue: nudge the row right and ease it back, so
-                   visitors see there is more to swipe — unless they have
-                   already grabbed the row themselves. */
-                window.setTimeout(function () {
-                  if (!galleryTouched && gViewport.scrollLeft <= 4) {
-                    gViewport.scrollTo({ left: 72, behavior: 'smooth' });
-                    window.setTimeout(function () {
-                      if (!galleryTouched && gViewport.scrollLeft > 4) {
-                        gViewport.scrollTo({ left: 0, behavior: 'smooth' });
-                      }
-                    }, 700);
-                  }
-                }, 550);
               }, 620);
               break;
             }
@@ -213,9 +199,6 @@
         gObs.observe(gWrap);
       }
 
-      ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
-        gViewport.addEventListener(ev, function () { galleryTouched = true; }, { passive: true });
-      });
       gViewport.addEventListener('scroll', updateGallery, { passive: true });
       window.addEventListener('resize', updateGallery);
 
