@@ -195,8 +195,8 @@
               break;
             }
           }
-        }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
-        gObs.observe(gWrap);
+        }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+        gObs.observe(gViewport);
       }
 
       gViewport.addEventListener('scroll', updateGallery, { passive: true });
